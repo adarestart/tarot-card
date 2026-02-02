@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors - Sage */
+  --color-sage-50: #f4f7f5;
+  --color-sage-100: #e3ebe5;
+  --color-sage-200: #c5d8cb;
+  --color-sage-300: #9dbba6;
+  --color-sage-400: #749a80;
+  --color-sage-500: #8FA895;
+  --color-sage-600: #3d684c;
+  --color-sage-700: #31533d;
+  --color-sage-800: #284332;
+  --color-sage-900: #21372a;
+
+  /* Colors - Cream */
+  --color-cream-50: #fbfaf9;
+  --color-cream-100: #f6f5f1;
+  --color-cream-200: #edebe4;
+  --color-cream-300: #e0dccf;
+  --color-cream-400: #cbbda6;
+  --color-cream-500: #b9a385;
+  --color-cream-600: #6B5E52;
+
+  /* Colors - Earth */
+  --color-earth-500: #6B5E52;
+  --color-earth-800: #3E362E;
+
+  /* Colors - Gold */
+  --color-gold: #D4AF37;
+
+  /* Fonts */
+  --font-serif: var(--font-serif), serif;
+  --font-sans: var(--font-sans), sans-serif;
+
+  /* Animations */
+  --animate-flip: flip 0.6s forwards linear;
+
+  @keyframes flip {
+    0% {
+      transform: rotateY(0deg);
+    }
+
+    100% {
+      transform: rotateY(180deg);
+    }
+  }
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+
+    to {
+      height: 0;
+    }
+  }
+}
+
+/* Base Styles */
+@layer base {
+  body {
+    background-color: var(--color-cream-100);
+    color: var(--color-earth-500);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    color: var(--color-earth-800);
+  }
+}
