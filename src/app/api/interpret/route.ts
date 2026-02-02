@@ -11,6 +11,14 @@ export async function POST(req: Request) {
             return NextResponse.json({ error: "No cards provided" }, { status: 400 });
         }
 
+        // ACCESS CONTROL
+        const SECRET_PREFIX = process.env.SECRET_ACCESS_CODE;
+        if (!question || !question.trim().startsWith(SECRET_PREFIX)) {
+            return NextResponse.json({
+                interpretation: "<p><em>The greenhouse door is locked.</em></p>"
+            });
+        }
+
         const model = genAI.getGenerativeModel({ model: "gemini-3-flash-preview" });
 
         // Format card list for prompt
